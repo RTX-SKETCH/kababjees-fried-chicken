@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KababJee’s Fried Chicken Clone</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warm: "#ff7a1a",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth Slider Transition */
+    .slider-img {
+      transition: opacity 0.7s ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+  <!-- NAVBAR -->
+  <nav class="flex justify-between items-center px-6 py-4 bg-gray-800">
+    <h1 class="text-2xl font-bold text-warm">KababJee’s FC</h1>
+    <div class="hidden md:flex gap-6 text-lg">
+      <a href="#menu" class="hover:text-warm">Menu</a>
+      <a href="#contact" class="hover:text-warm">Contact</a>
+    </div>
+  </nav>
+
+  <!-- IMAGE SLIDER -->
+  <section class="relative w-full h-[60vh] overflow-hidden">
+    <img id="slider" class="slider-img w-full h-full object-cover opacity-100"
+      src="https://images.unsplash.com/photo-1606755962773-d3242c4b0cb1?auto=format&fit=crop&w=1600&q=80" />
+
+    <!-- Slider Controls -->
+    <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/40 px-4 py-2 rounded-full">‹</button>
+    <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/40 px-4 py-2 rounded-full">›</button>
+  </section>
+
+  <!-- CATEGORY FILTER BUTTONS -->
+  <div class="max-w-6xl mx-auto px-6 mt-10 flex gap-4 flex-wrap justify-center">
+    <button class="filter-btn bg-warm px-4 py-2 rounded-lg" data-category="all">All</button>
+    <button class="filter-btn bg-gray-800 px-4 py-2 rounded-lg" data-category="bbq">BBQ</button>
+    <button class="filter-btn bg-gray-800 px-4 py-2 rounded-lg" data-category="karahi">Karahi</button>
+    <button class="filter-btn bg-gray-800 px-4 py-2 rounded-lg" data-category="burgers">Burgers</button>
+  </div>
+
+  <!-- MENU GRID -->
+  <section id="menu" class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
+
+    <!-- BBQ ITEMS -->
+    <div class="menu-item bbq bg-gray-800 p-3 rounded-lg">
+      <img src="https://images.unsplash.com/photo-1604908177328-e7b4c7a4eb74?auto=format&fit=crop&w=800&q=80"
+        class="rounded-lg h-32 w-full object-cover" />
+      <h3 class="mt-2 font-bold text-lg">Chicken Tikka</h3>
+      <p class="text-warm font-semibold">PKR 450</p>
+    </div>
+
+    <div class="menu-item bbq bg-gray-800 p-3 rounded-lg">
+      <img src="https://images.unsplash.com/photo-1606756790138-3c3b681a6457?auto=format&fit=crop&w=800&q=80"
+        class="rounded-lg h-32 w-full object-cover" />
+      <h3 class="mt-2 font-bold text-lg">Malai Boti</h3>
+      <p class="text-warm font-semibold">PKR 550</p>
+    </div>
+
+    <!-- Karahi ITEMS -->
+    <div class="menu-item karahi bg-gray-800 p-3 rounded-lg">
+      <img src="https://images.unsplash.com/photo-1668236545837-e0f3bb55da64?auto=format&fit=crop&w=800&q=80"
+        class="rounded-lg h-32 w-full object-cover" />
+      <h3 class="mt-2 font-bold text-lg">Chicken Karahi</h3>
+      <p class="text-warm font-semibold">PKR 1600</p>
+    </div>
+
+    <div class="menu-item karahi bg-gray-800 p-3 rounded-lg">
+      <img src="https://images.unsplash.com/photo-1626201569833-3fcf04e3d6b7?auto=format&fit=crop&w=800&q=80"
+        class="rounded-lg h-32 w-full object-cover" />
+      <h3 class="mt-2 font-bold text-lg">Makhni Karahi</h3>
+      <p class="text-warm font-semibold">PKR 1800</p>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="menu-item burgers bg-gray-800 p-3 rounded-lg">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
+        class="rounded-lg h-32 w-full object-cover" />
+      <h3 class="mt-2 font-bold text-lg">Zinger Burger</h3>
+      <p class="text-warm font-semibold">PKR 350</p>
+    </div>
+
+    <div class="menu-item burgers bg-gray-800 p-3 rounded-lg">
+      <img src="https://images.unsplash.com/photo-1601924582971-bba02940da98?auto=format&fit=crop&w=800&q=80"
+        class="rounded-lg h-32 w-full object-cover" />
+      <h3 class="mt-2 font-bold text-lg">Crispy Chicken Burger</h3>
+      <p class="text-warm font-semibold">PKR 450</p>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="mt-16 bg-gray-800 py-10 text-center">
+    <h2 class="text-3xl text-warm font-bold">Contact Us</h2>
+    <p class="mt-2 text-gray-300">📍 Highway Karachi</p>
+    <p class="mt-1 text-gray-300">📞 021-111-666-111</p>
+  </section>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/923001234567"
+    class="fixed bottom-6 right-6 bg-green-500 p-4 rounded-full shadow-xl text-white text-2xl">
+    ☎️
+  </a>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // -------- IMAGE SLIDER --------
+    const sliderImages = [
+      "https://images.unsplash.com/photo-1606755962773-d3242c4b0cb1?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1626201569833-3fcf04e3d6b7?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=80",
+    ];
+
+    let index = 0;
+    const slider = document.getElementById("slider");
+
+    function showSlide() {
+      slider.style.opacity = 0;
+      setTimeout(() => {
+        slider.src = sliderImages[index];
+        slider.style.opacity = 1;
+      }, 300);
+    }
+
+    function nextSlide() {
+      index = (index + 1) % sliderImages.length;
+      showSlide();
+    }
+
+    function prevSlide() {
+      index = (index - 1 + sliderImages.length) % sliderImages.length;
+      showSlide();
+    }
+
+    setInterval(nextSlide, 5000);
+
+    // -------- FILTER SYSTEM --------
+    const buttons = document.querySelectorAll(".filter-btn");
+    const items = document.querySelectorAll(".menu-item");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        let category = button.getAttribute("data-category");
+
+        items.forEach(item => {
+          item.style.display =
+            category === "all" || item.classList.contains(category)
+              ? "block"
+              : "none";
+        });
+
+        buttons.forEach(btn => btn.classList.remove("bg-warm"));
+        button.classList.add("bg-warm");
+      });
+    });
+  </script>
+</body>
+</html>
